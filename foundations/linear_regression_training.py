@@ -24,11 +24,11 @@ class Solution:
         #   2. For each weight index j, compute gradient with get_derivative()
         #   3. Update: weights[j] -= learning_rate * gradient
         # Return np.round(final_weights, 5)
+        
         for _ in range(num_iterations):
-            predictions = self.get_model_prediction(X, initial_weights)
+            prediction = self.get_model_prediction(X, initial_weights)
             for j in range(len(initial_weights)):
-                derivative = self.get_derivative(predictions, Y, len(X), X, j)
-                initial_weights[j] -= self.learning_rate * derivative
+                gradient = self.get_derivative(prediction, Y, len(X), X, j)
+                initial_weights[j] -= gradient * self.learning_rate
 
         return np.round(initial_weights, 5)
-        
